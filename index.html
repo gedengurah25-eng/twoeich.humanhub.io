@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Human Hub by Twoeich</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#14181b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Human Hub">
+<meta name="claude:search" content="Human Hub by Twoeich adalah aplikasi HRIS sederhana untuk absensi selfie, jadwal kerja, pengajuan cuti, dan slip gaji. Tersedia tampilan HRD untuk mengelola karyawan dan mengubah slip gaji, serta tampilan karyawan untuk absen dan melihat slip. Tampilannya mirip aplikasi absensi mobile dengan kartu gelap dan tab navigasi.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3f1;--card:#fff;--tx:#14181b;--mu:#6b7280;--ac:#0f5c5c;--pr2:#dfeceb;--bd:#e5e7e4;--hero:#14181b;--btn:#14181b;--btnt:#fff;--ok:#15803d;--wn:#b45309;--er:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1212;--card:#171d1d;--tx:#eef2f1;--mu:#9aa5a3;--ac:#5fd3c6;--pr2:#1c3735;--bd:#283231;--hero:#0a0d0d;--btn:#eef2f1;--btnt:#14181b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1212;--card:#171d1d;--tx:#eef2f1;--mu:#9aa5a3;--ac:#5fd3c6;--pr2:#1c3735;--bd:#283231;--hero:#0a0d0d;--btn:#eef2f1;--btnt:#14181b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;min-height:100vh}
+nav{width:240px;background:var(--bg);padding:18px 12px;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 16px}.brand img,.lg{background:#fff;border-radius:12px;border:1px solid var(--bd)}.brand img{width:42px;height:42px}
+.bt{font-weight:800;font-size:16px;line-height:1.1}.bs{font-size:11px;color:var(--mu)}.role{margin:0 6px 12px;font-size:12px;color:var(--mu)}
+nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:11px 14px;border-radius:14px;font:inherit;font-weight:500;cursor:pointer;margin-bottom:2px}
+nav button.on{background:var(--card);font-weight:700;box-shadow:0 1px 3px #0000001a}nav button svg{color:var(--mu)}nav button.on svg{color:var(--tx)}nav .out{margin-top:auto;color:var(--er)}
+main{flex:1;padding:24px;min-width:0}.wrap{max-width:900px;margin:0 auto}
+h2{margin:0 0 16px;font-size:20px}h3{margin:0 0 12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:16px}
+.grid .card{margin:0;padding:16px 18px}.n{font-size:26px;font-weight:700}.n small{font-size:14px;color:var(--mu)}.l{color:var(--mu);font-size:12px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-size:12px;font-weight:600}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);max-width:100%}
+.btn{border:0;background:var(--btn);color:var(--btnt);padding:10px 18px;border-radius:14px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--pr2);color:var(--ac)}.btn.t{background:none;color:var(--mu)}.btn.s{padding:4px 10px;font-size:12px;border-radius:10px}.btn.d{background:#fee2e2;color:var(--er)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--pr2);color:var(--ac)}
+.tag.ok{background:#dcfce7;color:var(--ok)}.tag.wn{background:#fef3c7;color:var(--wn)}.tag.er{background:#fee2e2;color:var(--er)}
+.ann{padding:10px 12px;border-left:3px solid var(--ac);background:var(--pr2);border-radius:8px;margin-top:8px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.top .brand{padding:0}
+.tabs{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:6px;margin-bottom:16px;gap:4px;overflow-x:auto}
+.tabs button{flex:1;min-width:64px;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;font-weight:600;padding:10px 6px;border-radius:16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs button.on{background:var(--pr2);color:var(--ac)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{background:var(--hero);color:#fff;border-radius:26px;padding:24px;position:relative;overflow:hidden;margin-bottom:16px}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border:42px solid #ffffff0b;border-radius:50%}
+.hero>*{position:relative;z-index:1}.hh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.hh b{font-size:19px}.hs{color:#9aa5a3}
+.pill{border:1px solid #ffffff2a;border-radius:99px;padding:5px 14px;font-weight:600;font-size:13px;height:max-content}
+.clk{font-size:clamp(56px,14vw,92px);font-weight:800;letter-spacing:-3px;line-height:1.1;margin:10px 0 2px}.clk small{font-size:.3em;color:#9aa5a3;letter-spacing:0;margin-left:6px}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 12px}.hm div{border:1px solid #ffffff22;border-radius:16px;padding:12px 14px;font-size:12px;color:#9aa5a3}.hm b{display:block;font-size:17px;color:#fff}
+.hb{width:100%;border:0;background:#f3f5f4;color:#14181b;border-radius:18px;padding:16px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}.hb:disabled{opacity:.5;cursor:default}
+.hn{font-size:12px;color:#9aa5a3;margin-top:10px}.hn button{background:none;border:0;color:#cfd8d6;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.rem{display:flex;gap:12px}.rem svg{width:26px;height:26px;flex-shrink:0;margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dy{border:1px solid var(--bd);background:var(--bg);border-radius:14px;padding:10px 2px;text-align:center;font-size:11px}
+.dy b{display:block;font-size:17px;margin:2px 0}.dy i{display:block;font-style:normal;color:var(--ac);font-weight:700}.dy.on{background:var(--pr2);border-color:var(--ac)}.dy.off i{color:var(--mu)}
+.ph{width:30px;height:30px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:4px}
+#m,#t{position:fixed;z-index:20}#m{inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px}
+#m>div{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+#m label{display:block;margin:8px 0 2px;font-size:12px;color:var(--mu)}#m input:not([type=checkbox]),#m select,#m textarea{width:100%}
+#t{left:50%;bottom:24px;transform:translateX(-50%);background:var(--btn);color:var(--btnt);padding:10px 18px;border-radius:14px;display:none;max-width:90vw}
+.sl div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.login{max-width:640px;margin:6vh auto 0;text-align:center}.lg{width:110px;height:110px}.login h1{margin:12px 0 2px;font-size:28px}
+.lc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;text-align:left}.lc .card{margin:0}.lc select{width:100%;margin:8px 0}.lc .btn{width:100%}
+@media(max-width:720px){body{flex-direction:column}nav{width:100%;height:auto;position:static;flex-direction:row;align-items:center;overflow-x:auto;gap:4px;padding:10px;border-right:0;border-bottom:1px solid var(--bd)}.brand{padding:0 8px 0 0}.bs,.role{display:none}nav button{width:auto;white-space:nowrap}nav .out{margin-top:0}main{padding:14px}.lc{grid-template-columns:1fr}.hm{gap:6px}.hm div{padding:10px}}
+.bar{height:10px;border-radius:99px;background:var(--pr2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:99px}.ak{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ak b{background:var(--bg);padding:6px 12px;border-radius:10px;word-break:break-all}
+</style></head><body>
+<nav id="nav"></nav><main id="app"></main><div id="m"><div id="mc"></div></div><div id="t"></div>
+<input type="file" id="cam" accept="image/*" capture="user" hidden onchange="snap(this)">
+<script>
+const LOGO='data:image/png;base64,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';
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',wal:'<rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/>',cam:'<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',spark:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>',mega:'<path d="M4 9v6h3l6 4V5L7 9zM17 9a4 4 0 0 1 0 6"/>',gear:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
+const $=s=>document.querySelector(s),rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID'),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ld(new Date()),nowT=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const mins=t=>{const[a,b]=t.split(':');return +a*60+ +b},DAY=['MIN','SEN','SEL','RAB','KAM','JUM','SAB'];
+const seed={emp:[
+{id:1,nama:'Ngurah',jab:'HRD Manager',dept:'HRD',gp:8000000,tun:1000000,off:[]},
+{id:2,nama:'Andi Pratama',jab:'Manajer Operasional',dept:'Operasional',gp:9000000,tun:1500000,off:[0]},
+{id:3,nama:'Siti Rahma',jab:'HR Officer',dept:'HRD',gp:6500000,tun:800000,off:[0]},
+{id:4,nama:'Budi Santoso',jab:'Staf Keuangan',dept:'Keuangan',gp:5500000,tun:600000,off:[0]},
+{id:5,nama:'Dewi Lestari',jab:'Customer Service',dept:'Layanan',gp:4500000,tun:400000,off:[0]}],att:[],leave:[],ann:[],slips:{},set:{start:'10:00',end:'17:00'}};
+let S;try{S=JSON.parse(localStorage.getItem('hh'))||seed}catch(e){S=seed}
+S.ann=S.ann||[];S.slips=S.slips||{};S.set=Object.assign({start:'10:00',end:'17:00',hk:22,late:25000,bpjs:3,ptkp:5000000,pph:5},S.set||{});S.emp.forEach(e=>e.off=e.off||[]);S.user=null;S.view='';let month=today().slice(0,7);
+const save=()=>{try{localStorage.setItem('hh',JSON.stringify({emp:S.emp,att:S.att,leave:S.leave,ann:S.ann,slips:S.slips,set:S.set}))}catch(e){}};
+const nm=id=>esc((S.emp.find(e=>e.id==id)||{nama:'-'}).nama),me=()=>S.emp.find(e=>e.id==S.user.id),isE=()=>S.user&&S.user.role=='emp';
+const opts=()=>S.emp.map(e=>`<option value="${e.id}">${esc(e.nama)}</option>`).join('');
+const tag=t=>{const c={Hadir:'ok',Terlambat:'wn',Alfa:'er',Disetujui:'ok',Ditolak:'er',Pending:'wn',Terbit:'ok',Draft:'wn'}[t]||'';return `<span class="tag ${c}">${t}</span>`};
+const modal=h=>{$('#mc').innerHTML=h;$('#m').style.display='flex'},close_=()=>{$('#m').style.display='none'};
+$('#m').onclick=e=>{if(e.target.id=='m')close_()};
+let tt;function toast(m){const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3500)}
+const N={hrd:[['dash','Ringkasan','grid'],['anl','Analis HR','spark'],['att','Presensi','clk'],['jad','Jadwal kerja','cal'],['leave','Pengajuan','send'],['pay','Payroll','wal'],['emp','Karyawan','users'],['pgm','Pengumuman','mega'],['set','Pengaturan','gear']],
+emp:[['ehome','Beranda','home'],['ejad','Jadwal','cal'],['epeng','Pengajuan','send'],['eslip','Slip gaji','wal'],['eriw','Riwayat','clk']]};
+function login(role,id){S.user={role,id:+id||0};S.view=N[role][0][0];render()}
+function logout(){S.user=null;render()}
+
+const sd=(e,mo)=>Object.assign({gp:e.gp,tun:e.tun,lembur:0,bonus:0,potLain:0,cat:'',pub:false},S.slips[e.id+'_'+mo]||{});
+function calc(e,mo){const s=sd(e,mo),r=S.att.filter(a=>a.emp==e.id&&a.date.startsWith(mo));
+ const hadir=r.filter(a=>a.status=='Hadir'||a.status=='Terlambat').length,alfa=r.filter(a=>a.status=='Alfa').length,tl=r.filter(a=>a.status=='Terlambat').length;
+ const C=S.set,gross=s.gp+s.tun+s.lembur+s.bonus,pAlfa=s.gp/C.hk*alfa,pTl=tl*C.late,bpjs=s.gp*C.bpjs/100,pph=Math.max(0,gross-pAlfa-C.ptkp)*C.pph/100;
+ return{s,hadir,alfa,tl,gross,pAlfa,pTl,bpjs,pph,net:gross-pAlfa-pTl-bpjs-pph-s.potLain}}
+const days=l=>Math.max(1,Math.round((new Date(l.b)-new Date(l.a))/864e5)+1);
+const sisa=id=>12-S.leave.filter(l=>l.emp==id&&l.st=='Disetujui'&&l.j=='Cuti Tahunan').reduce((s,l)=>s+days(l),0);
+const slipH=(e,c)=>`<div class="l">${esc(e.nama)} · ${esc(e.jab)} · ${month}</div><div class="sl" style="margin-top:10px">
+ <div><span>Gaji Pokok</span><span>${rp(c.s.gp)}</span></div><div><span>Tunjangan</span><span>${rp(c.s.tun)}</span></div>
+ <div><span>Lembur</span><span>${rp(c.s.lembur)}</span></div><div><span>Bonus</span><span>${rp(c.s.bonus)}</span></div>
+ <div><span>Potongan Alfa (${c.alfa} hari)</span><span>-${rp(c.pAlfa)}</span></div><div><span>Potongan Terlambat (${c.tl}x)</span><span>-${rp(c.pTl)}</span></div>
+ <div><span>BPJS (${S.set.bpjs}%)</span><span>-${rp(c.bpjs)}</span></div><div><span>PPh21 (estimasi)</span><span>-${rp(c.pph)}</span></div><div><span>Potongan Lain</span><span>-${rp(c.s.potLain)}</span></div>
+ <div style="font-weight:800;font-size:17px;border:0"><span>Gaji Bersih</span><span>${rp(c.net)}</span></div></div>${c.s.cat?`<div class="ann">Catatan HRD: ${esc(c.s.cat)}</div>`:''}`;
+const foto=a=>[a.fin,a.fout].filter(Boolean).map(f=>`<img class="ph" src="${f}" alt="">`).join('')||'<span class="l">tanpa foto</span>';
+const attTable=rows=>`<div class="card tw"><table><tr><th>Tanggal</th>${isE()?'':'<th>Nama</th>'}<th>Masuk</th><th>Pulang</th><th>Foto</th><th>Status</th>${isE()?'':'<th></th>'}</tr>
+ ${rows.map(a=>`<tr><td>${a.date}</td>${isE()?'':`<td>${nm(a.emp)}</td>`}<td>${a.in||'-'}</td><td>${a.out||'-'}</td><td>${foto(a)}</td><td>${tag(a.status)}</td>${isE()?'':`<td><button class="btn d s" onclick="delAtt('${a.id}')">x</button></td>`}</tr>`).join('')||'<tr><td colspan=7 class="l">Belum ada data bulan ini.</td></tr>'}</table></div>`;
+const monthPick=()=>`<div class="row"><label>Bulan: <input type="month" value="${month}" onchange="month=this.value;render()"></label></div>`;
+const annH=()=>S.ann.slice(0,5).map(a=>`<div class="ann"><div class="l">${a.d}</div>${esc(a.t)}</div>`).join('')||'<div class="l" style="text-align:center;padding:18px 0">Belum ada pengumuman.</div>';
+function week(e,off){const t=new Date();t.setDate(t.getDate()-((t.getDay()+6)%7)+off);let h='';
+ for(let i=0;i<7;i++){const d=new Date(t);d.setDate(t.getDate()+i);const lib=e.off.includes(d.getDay());
+ h+=`<div class="dy ${ld(d)==today()?'on':''} ${lib?'off':''}">${DAY[d.getDay()]}<b>${d.getDate()}</b><i>${lib?'Libur':'Kantor'}</i>${lib?'':S.set.start}</div>`}return `<div class="wk">${h}</div>`}
+
+const V={
+dash(){const t=S.att.filter(a=>a.date==today()),h=t.filter(a=>a.status=='Hadir'||a.status=='Terlambat').length;
+ const tot=S.emp.reduce((s,e)=>s+calc(e,month).net,0),pend=S.leave.filter(l=>l.st=='Pending').length;
+ return `<h2>Ringkasan</h2><div class="grid"><div class="card"><div class="l">Total Karyawan</div><div class="n">${S.emp.length}</div></div>
+ <div class="card"><div class="l">Hadir Hari Ini</div><div class="n">${h}/${S.emp.length}</div></div><div class="card"><div class="l">Cuti Menunggu</div><div class="n">${pend}</div></div>
+ <div class="card"><div class="l">Estimasi Gaji Bulan Ini</div><div class="n" style="font-size:18px">${rp(tot)}</div></div></div>
+ <div class="card"><b>Pengumuman untuk Karyawan</b><div class="row" style="margin-top:8px"><input id="an" placeholder="Tulis pengumuman..." style="flex:1;min-width:200px"><button class="btn" onclick="addAnn()">Kirim</button></div>${annH()}</div>
+ <div class="card"><b>Absensi Hari Ini</b>${attTable(t).replace('class="card tw"','class="tw"')}</div>`},
+emp(){return `<h2>Data Karyawan</h2><div class="row"><button class="btn" onclick="empForm()">+ Tambah Karyawan</button></div>
+ <div class="card tw"><table><tr><th>Nama</th><th>Jabatan</th><th>Departemen</th><th>Gaji Pokok</th><th>Tunjangan</th><th></th></tr>
+ ${S.emp.map(e=>`<tr><td>${esc(e.nama)}</td><td>${esc(e.jab)}</td><td>${esc(e.dept)}</td><td>${rp(e.gp)}</td><td>${rp(e.tun)}</td><td><button class="btn g s" onclick="empForm(${e.id})">Edit</button> <button class="btn d s" onclick="delEmp(${e.id})">Hapus</button></td></tr>`).join('')}</table></div>`},
+att(){const rows=S.att.filter(a=>a.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<h2>Presensi</h2><div class="card"><b>Input Manual</b><div class="row" style="margin-top:8px"><select id="me">${opts()}</select><input type="date" id="md" value="${today()}">
+ <select id="ms"><option>Hadir</option><option>Terlambat</option><option>Alfa</option><option>Izin</option><option>Sakit</option><option>Cuti</option></select><button class="btn" onclick="manual()">Simpan</button></div></div>${monthPick()}${attTable(rows)}`},
+jad(){const o=[1,2,3,4,5,6,0];return `<h2>Jadwal Kerja</h2><div class="card"><b>Jam kerja kantor</b><div class="row" style="margin-top:8px"><input type="time" id="js" value="${S.set.start}"><span>sampai</span><input type="time" id="je" value="${S.set.end}"><button class="btn" onclick="saveSet()">Simpan</button></div><div class="l">Masuk setelah jam mulai dihitung terlambat.</div></div>
+ <div class="card tw"><b>Hari libur per karyawan</b> <span class="l">(centang = libur)</span><table style="margin-top:8px"><tr><th>Nama</th>${o.map(d=>`<th>${DAY[d]}</th>`).join('')}</tr>
+ ${S.emp.map(e=>`<tr><td>${esc(e.nama)}</td>${o.map(d=>`<td><input type="checkbox" ${e.off.includes(d)?'checked':''} onchange="tgOff(${e.id},${d},this.checked)"></td>`).join('')}</tr>`).join('')}</table></div>`},
+leave(){return `<h2>Pengajuan</h2><div class="card tw"><table><tr><th>Nama</th><th>Jenis</th><th>Periode</th><th>Alasan</th><th>Status</th><th></th></tr>
+ ${S.leave.map(l=>`<tr><td>${nm(l.emp)}</td><td>${l.j}</td><td>${l.a} s/d ${l.b}</td><td>${esc(l.r)||'-'}</td><td>${tag(l.st)}</td><td>${l.st=='Pending'?`<button class="btn s" onclick="setL('${l.id}','Disetujui')">Setujui</button> <button class="btn d s" onclick="setL('${l.id}','Ditolak')">Tolak</button>`:''}</td></tr>`).join('')||'<tr><td colspan=6 class="l">Belum ada pengajuan.</td></tr>'}</table></div>`},
+pay(){const rs=S.emp.map(e=>({e,c:calc(e,month)}));
+ return `<h2>Payroll &amp; Slip Gaji</h2><div class="row"><label>Periode: <input type="month" value="${month}" onchange="month=this.value;render()"></label><button class="btn g" onclick="pubAll()">Terbitkan semua slip</button></div>
+ <div class="card tw"><table><tr><th>Nama</th><th>Hadir</th><th>Alfa</th><th>Pendapatan</th><th>Potongan</th><th>Gaji Bersih</th><th>Slip</th><th></th></tr>
+ ${rs.map(({e,c})=>`<tr><td>${esc(e.nama)}</td><td>${c.hadir}</td><td>${c.alfa}</td><td>${rp(c.gross)}</td><td>${rp(c.gross-c.net)}</td><td><b>${rp(c.net)}</b></td><td>${tag(c.s.pub?'Terbit':'Draft')}</td><td><button class="btn s" onclick="editSlip(${e.id})">Edit slip</button> <button class="btn g s" onclick="slip(${e.id})">Lihat</button></td></tr>`).join('')}
+ <tr><td colspan=5><b>Total</b></td><td colspan=3><b>${rp(rs.reduce((s,r)=>s+r.c.net,0))}</b></td></tr></table></div>
+ <div class="l">Edit slip: HRD dapat mengubah gaji pokok, tunjangan, lembur, bonus, potongan lain, dan catatan untuk periode ini. Karyawan hanya melihat slip yang sudah diterbitkan. Potongan otomatis mengikuti tarif di menu Pengaturan (PPh21 hanya estimasi, bukan perhitungan pajak resmi).</div>`},
+anl(){const ms=S.emp.map(e=>({e,c:calc(e,month)})),mx=Math.max(1,...ms.map(x=>x.c.hadir)),dep={};ms.forEach(({e,c})=>{dep[e.dept]=(dep[e.dept]||0)+c.net});const dm=Math.max(1,...Object.values(dep));
+ const tot=ms.reduce((s,x)=>s+x.c.hadir,0),tl=ms.reduce((s,x)=>s+x.c.tl,0),lt=ms.slice().sort((a,b)=>b.c.tl-a.c.tl)[0];
+ return `<h2>Analis HR</h2>${monthPick()}<div class="grid"><div class="card"><div class="n">${tot}</div><div class="l">Total kehadiran</div></div><div class="card"><div class="n">${tot?Math.round((tot-tl)/tot*100):0}%</div><div class="l">Tepat waktu</div></div><div class="card"><div class="n">${ms.reduce((s,x)=>s+x.c.alfa,0)}</div><div class="l">Total alfa</div></div><div class="card"><div class="n">${S.leave.filter(l=>l.st=='Pending').length}</div><div class="l">Pengajuan pending</div></div></div>
+ <div class="card"><h3>Kehadiran per karyawan</h3>${ms.map(({e,c})=>`<div style="margin:12px 0"><div class="row" style="justify-content:space-between;margin:0 0 4px"><span>${esc(e.nama)}</span><span class="l">${c.hadir} hadir · ${c.tl} terlambat · ${c.alfa} alfa</span></div><div class="bar"><i style="width:${c.hadir/mx*100}%"></i></div></div>`).join('')}</div>
+ <div class="card"><h3>Biaya gaji per departemen</h3>${Object.entries(dep).map(([d,v])=>`<div style="margin:12px 0"><div class="row" style="justify-content:space-between;margin:0 0 4px"><span>${esc(d)}</span><span class="l">${rp(v)}</span></div><div class="bar"><i style="width:${v/dm*100}%"></i></div></div>`).join('')}</div>
+ <div class="card"><h3>Insight</h3><div class="ann">${lt&&lt.c.tl?esc(lt.e.nama)+' paling sering terlambat bulan ini ('+lt.c.tl+'x).':'Belum ada keterlambatan tercatat bulan ini.'}</div></div>`},
+pgm(){return `<h2>Pengumuman</h2><div class="card"><div class="row" style="margin:0"><input id="an" placeholder="Tulis pengumuman untuk semua karyawan..." style="flex:1;min-width:220px"><button class="btn" onclick="addAnn()">Kirim</button></div></div>${S.ann.map((a,i)=>`<div class="card"><div class="row" style="justify-content:space-between;margin:0 0 6px"><span class="l">${a.d}</span><button class="btn d s" onclick="delAnn(${i})">Hapus</button></div>${esc(a.t)}</div>`).join('')||'<div class="l">Belum ada pengumuman.</div>'}`},
+set(){const C=S.set,f=(k,l)=>`<div><div class="l">${l}</div><input id="c_${k}" type="number" value="${C[k]}" style="width:100%"></div>`;
+ return `<h2>Pengaturan</h2><div class="card"><h3>Akses</h3><div class="ak"><span class="l" style="font-size:14px">Alamat Human Hub:</span><b>${esc(location.href.split('#')[0])}</b><button class="btn t s" onclick="copyUrl()">Salin</button></div><p class="l">Bagikan alamat ini ke karyawan agar bisa membuka Human Hub dari HP.</p></div>
+ <div class="card"><h3>Pasang sebagai aplikasi</h3><div class="l" style="font-size:13px;line-height:1.7">Android (Chrome): buka alamat Human Hub, ketuk menu titik tiga, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.<br>iPhone (Safari): ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.<br>Setelah itu Human Hub muncul dengan ikon Twoeich dan terbuka layar penuh seperti aplikasi.</div></div>
+ <div class="card"><h3>Tarif &amp; aturan payroll</h3><div class="grid">${f('hk','Hari kerja per bulan')}${f('late','Potongan terlambat (Rp/kali)')}${f('bpjs','BPJS (% gaji pokok)')}${f('ptkp','Batas bebas PPh21 (Rp)')}${f('pph','Tarif PPh21 estimasi (%)')}</div><button class="btn" onclick="saveRates()">Simpan tarif</button></div>
+ <div class="card"><h3>Data</h3><p class="l">Hapus semua data demo (karyawan, absensi, slip) dan kembali ke data awal.</p><button class="btn d" onclick="resetAsk()">Reset data</button></div>`},
+ehome(){const e=me(),r=S.att.find(a=>a.emp==e.id&&a.date==today()),c=calc(e,today().slice(0,7)),ml=today().slice(0,7);
+ const iz=S.att.filter(a=>a.emp==e.id&&a.date.startsWith(ml)&&(a.status=='Izin'||a.status=='Sakit')).length;
+ const lib=S.leave.filter(l=>l.emp==e.id&&l.st=='Disetujui'&&l.a.startsWith(ml)).reduce((s,l)=>s+days(l),0);
+ const hr=new Date().getHours(),sp=hr<11?'pagi':hr<15?'siang':hr<18?'sore':'malam',done=r&&r.out;
+ return `${localStorage.getItem('hhrem')?'':`<div class="card rem">${ic('bell')}<div><b style="font-size:17px">Nyalakan pengingat absen</b><div class="l" style="font-size:14px;margin:2px 0 12px">HP berbunyi saat waktunya absen masuk dan pulang, selama Human Hub masih terbuka.</div><button class="btn" onclick="remOn()">Nyalakan notifikasi</button> <button class="btn t" onclick="remSkip()">Nanti saja</button></div></div>`}
+ <div class="hero"><div class="hh"><div><b>Selamat ${sp}, ${esc(e.nama.split(' ')[0])}</b><div class="hs">${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div><div class="pill">Kantor ${S.set.start}-${S.set.end}</div></div>
+ <div class="clk" id="clk"></div><div class="hs">Kantor Pusat · ${esc(e.dept)}</div>
+ <div class="hm"><div>Masuk<b>${r?r.in:'--:--'}</b></div><div>Status<b>${r?(r.status=='Hadir'?'Tepat waktu':r.status):'Belum absen'}</b></div><div>Durasi<b id="dur">-</b></div></div>
+ <button class="hb" ${done?'disabled':''} onclick="pickCam('${r?'out':'in'}')">${ic('cam')} ${done?'Absen hari ini selesai':r?'Foto &amp; absen pulang':'Foto &amp; absen masuk'}</button>
+ <div class="hn">Ambil selfie dengan latar booth/outlet. Foto dari galeri tidak diterima. ${done?'':`<button onclick="clk('${r?'out':'in'}','')">Kamera bermasalah? Absen tanpa foto</button>`}</div></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Jadwal minggu ini</h3><button class="btn t s" onclick="S.view='ejad';render()">Lihat semua</button></div>${week(e,0)}</div>
+ <div class="grid"><div class="card"><div class="n">${c.hadir}</div><div class="l">Hadir bulan ini</div></div><div class="card"><div class="n">${c.tl}</div><div class="l">Terlambat</div></div>
+ <div class="card"><div class="n">${iz}</div><div class="l">Izin / sakit</div></div><div class="card"><div class="n">${lib}<small>/4</small></div><div class="l">Libur bulan ini</div></div></div>
+ <div class="card"><h3>Pengumuman</h3>${annH()}</div>`},
+ejad(){const e=me();return `<h2>Jadwal</h2><div class="card"><h3>Minggu ini</h3>${week(e,0)}</div><div class="card"><h3>Minggu depan</h3>${week(e,7)}</div><div class="l">Jam kerja ${S.set.start}-${S.set.end}. Jadwal diatur oleh HRD.</div>`},
+epeng(){const id=S.user.id;return `<h2>Pengajuan</h2><div class="card"><b>Ajukan Cuti / Izin</b> <span class="l">(sisa cuti tahunan: ${sisa(id)} hari)</span><div class="row" style="margin-top:8px">
+ <select id="lj"><option>Cuti Tahunan</option><option>Sakit</option><option>Izin</option></select><input type="date" id="l1" value="${today()}"><input type="date" id="l2" value="${today()}"><input id="lr" placeholder="Alasan"><button class="btn" onclick="addLeave()">Ajukan</button></div></div>
+ <div class="card tw"><table><tr><th>Jenis</th><th>Periode</th><th>Alasan</th><th>Status</th></tr>${S.leave.filter(l=>l.emp==id).map(l=>`<tr><td>${l.j}</td><td>${l.a} s/d ${l.b}</td><td>${esc(l.r)||'-'}</td><td>${tag(l.st)}</td></tr>`).join('')||'<tr><td colspan=4 class="l">Belum ada pengajuan.</td></tr>'}</table></div>`},
+eslip(){const e=me(),c=calc(e,month);return `<h2>Slip Gaji</h2>${monthPick()}<div class="card" style="max-width:480px">${c.s.pub?slipH(e,c):'<div class="l" style="padding:12px 0">Slip gaji periode ini belum diterbitkan oleh HRD.</div>'}</div>`},
+eriw(){const rows=S.att.filter(a=>a.emp==S.user.id&&a.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));return `<h2>Riwayat Absensi</h2>${monthPick()}${attTable(rows)}`}
+};
+
+function render(){const u=S.user,nav=$('#nav'),app=$('#app');
+ if(!u){nav.style.display='none';app.innerHTML=`<div class="login"><img class="lg" src="${LOGO}" alt="Twoeich"><h1>Human Hub</h1><div class="l">by Twoeich · Sistem HRIS sederhana</div>
+ <div class="lc"><div class="card"><b>Masuk sebagai HRD</b><p class="l">Kelola karyawan, jadwal, absensi, cuti, dan slip gaji.</p><button class="btn" onclick="login('hrd')">Masuk HRD</button></div>
+ <div class="card"><b>Masuk sebagai Karyawan</b><p class="l">Absen selfie, ajukan cuti, dan lihat slip gaji.</p><select id="lu">${opts()}</select><button class="btn" onclick="login('emp',$('#lu').value)">Masuk Karyawan</button></div></div>
+ <p class="l" style="margin-top:20px">Mode demo tanpa kata sandi. Data tersimpan di browser ini. Tambahkan ke layar utama HP agar bisa dipakai seperti aplikasi.</p></div>`;return}
+ if(isE()){nav.style.display='none';
+ app.innerHTML=`<div class="wrap"><div class="top"><div class="brand"><img src="${LOGO}" alt="Twoeich"><div><div class="bt">Human Hub</div><div class="bs">by Twoeich</div></div></div><button class="btn t s" onclick="logout()">Keluar</button></div>
+ <div class="tabs">${N.emp.map(([k,t,i])=>`<button class="${S.view==k?'on':''}" onclick="S.view='${k}';render()">${ic(i)}${t}</button>`).join('')}</div>${V[S.view]()}</div>`;tick();return}
+ nav.style.display='';
+ nav.innerHTML=`<div class="brand"><img src="${LOGO}" alt="Twoeich"><div><div class="bt">Human Hub</div><div class="bs">by Twoeich</div></div></div><div class="role">HRD / Admin</div>
+ ${N.hrd.map(([k,t,i])=>`<button class="${S.view==k?'on':''}" onclick="S.view='${k}';render()">${ic(i)}${t}</button>`).join('')}<button class="out" onclick="logout()">Keluar</button>`;
+ app.innerHTML=`<div class="wrap">${V[S.view]()}</div>`}
+
+function tick(){const c=$('#clk');if(!c||!isE())return;const d=new Date();c.innerHTML=pad(d.getHours())+':'+pad(d.getMinutes())+'<small>'+pad(d.getSeconds())+'</small>';
+ const r=S.att.find(a=>a.emp==S.user.id&&a.date==today()),u=$('#dur');if(u&&r&&r.in){const m=Math.max(0,(r.out?mins(r.out):mins(nowT()))-mins(r.in));u.textContent=Math.floor(m/60)+'j '+m%60+'m'}}
+setInterval(tick,1000);
+let lastN='';setInterval(()=>{try{if(!isE()||localStorage.getItem('hhrem')!='1')return;const t=nowT(),k=today()+t;
+ if((t==S.set.start||t==S.set.end)&&lastN!=k){lastN=k;const m=t==S.set.start?'Waktunya absen masuk':'Waktunya absen pulang';toast(m);try{new Notification('Human Hub',{body:m})}catch(e){}try{navigator.vibrate(300)}catch(e){}}}catch(e){}},20000);
+function remOn(){try{localStorage.setItem('hhrem','1')}catch(e){}try{Notification.requestPermission()}catch(e){}toast('Pengingat absen dinyalakan');render()}
+function remSkip(){try{localStorage.setItem('hhrem','skip')}catch(e){}render()}
+let pend='in';function pickCam(t){pend=t;$('#cam').click()}
+function snap(inp){const f=inp.files[0];inp.value='';if(!f)return;
+ if(Date.now()-f.lastModified>120000){toast('Foto dari galeri tidak diterima. Ambil selfie langsung.');return}
+ const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,200/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);clk(pend,c.toDataURL('image/jpeg',.6));URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)}
+function clk(t,f){const emp=S.user.id,d=today();let r=S.att.find(a=>a.emp==emp&&a.date==d);
+ if(t=='in'){if(r)return;S.att.push({id:'a'+Date.now(),emp,date:d,in:nowT(),fin:f,status:nowT()>S.set.start?'Terlambat':'Hadir'})}else{if(!r||r.out)return;r.out=nowT();r.fout=f}
+ save();toast(t=='in'?'Absen masuk tercatat':'Absen pulang tercatat');render()}
+function addAnn(){const t=$('#an').value.trim();if(!t)return;S.ann.unshift({t,d:new Date().toLocaleDateString('id-ID')});save();render()}
+function saveSet(){const a=$('#js').value,b=$('#je').value;if(!a||!b)return;S.set.start=a;S.set.end=b;save();toast('Jam kerja disimpan')}
+function saveRates(){['hk','late','bpjs','ptkp','pph'].forEach(k=>{const v=+$('#c_'+k).value;if(v>=0)S.set[k]=v});if(!S.set.hk)S.set.hk=22;save();toast('Tarif disimpan')}
+function copyUrl(){const u=location.href.split('#')[0],m=()=>toast('Salin manual: tekan lama alamat di atas');try{navigator.clipboard.writeText(u).then(()=>toast('Alamat disalin'),m)}catch(e){m()}}
+function delAnn(i){S.ann.splice(i,1);save();render()}
+function resetAsk(){modal(`<p>Reset semua data demo? Tindakan ini tidak bisa dibatalkan.</p><div class="row"><button class="btn d" onclick="resetAll()">Ya, reset</button><button class="btn g" onclick="close_()">Batal</button></div>`)}
+function resetAll(){try{localStorage.removeItem('hh')}catch(e){}location.reload()}
+function tgOff(id,d,on){const e=S.emp.find(x=>x.id==id);e.off=e.off.filter(x=>x!=d);if(on)e.off.push(d);save()}
+function empForm(id){const e=S.emp.find(x=>x.id==id)||{nama:'',jab:'',dept:'',gp:'',tun:0};
+ modal(`<h3>${id?'Edit':'Tambah'} Karyawan</h3><label>Nama</label><input id="f1" value="${esc(e.nama)}"><label>Jabatan</label><input id="f2" value="${esc(e.jab)}"><label>Departemen</label><input id="f3" value="${esc(e.dept)}">
+ <label>Gaji Pokok default (Rp)</label><input id="f4" type="number" value="${e.gp}"><label>Tunjangan default (Rp)</label><input id="f5" type="number" value="${e.tun}">
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="saveEmp(${id||0})">Simpan</button><button class="btn g" onclick="close_()">Batal</button></div>`)}
+function saveEmp(id){const o={nama:$('#f1').value.trim(),jab:$('#f2').value,dept:$('#f3').value,gp:+$('#f4').value||0,tun:+$('#f5').value||0};if(!o.nama)return;
+ if(id)Object.assign(S.emp.find(x=>x.id==id),o);else S.emp.push({id:Date.now(),off:[0],...o});save();close_();render()}
+function delEmp(id){modal(`<p>Hapus karyawan <b>${nm(id)}</b> beserta datanya?</p><div class="row"><button class="btn d" onclick="doDel(${id})">Ya, hapus</button><button class="btn g" onclick="close_()">Batal</button></div>`)}
+function doDel(id){S.emp=S.emp.filter(e=>e.id!=id);S.att=S.att.filter(a=>a.emp!=id);S.leave=S.leave.filter(l=>l.emp!=id);save();close_();render()}
+function manual(){const emp=$('#me').value,date=$('#md').value,status=$('#ms').value;if(!date)return;const r=S.att.find(a=>a.emp==emp&&a.date==date);if(r)r.status=status;else S.att.push({id:'a'+Date.now(),emp,date,status});save();render()}
+function delAtt(id){S.att=S.att.filter(a=>a.id!=id);save();render()}
+function addLeave(){const a=$('#l1').value,b=$('#l2').value;if(!a||!b||b<a)return;S.leave.unshift({id:'l'+Date.now(),emp:S.user.id,j:$('#lj').value,a,b,r:$('#lr').value,st:'Pending'});save();render()}
+function setL(id,st){S.leave.find(x=>x.id==id).st=st;save();render()}
+function slip(id){const e=S.emp.find(x=>x.id==id);modal(`<h3>Slip Gaji</h3>${slipH(e,calc(e,month))}<div class="row" style="margin-top:12px"><button class="btn g" onclick="close_()">Tutup</button></div>`)}
+function editSlip(id){const e=S.emp.find(x=>x.id==id),s=sd(e,month),f=(k,l)=>`<label>${l}</label><input id="s_${k}" type="number" value="${s[k]}">`;
+ modal(`<h3>Edit Slip Gaji</h3><div class="l">${esc(e.nama)} · periode ${month}</div>${f('gp','Gaji Pokok (Rp)')}${f('tun','Tunjangan (Rp)')}${f('lembur','Lembur (Rp)')}${f('bonus','Bonus (Rp)')}${f('potLain','Potongan Lain (Rp)')}
+ <label>Catatan untuk karyawan</label><textarea id="s_cat" rows="2">${esc(s.cat)}</textarea><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" id="s_pub" ${s.pub?'checked':''}> Terbitkan ke karyawan</label>
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="saveSlip(${id})">Simpan</button><button class="btn g" onclick="close_()">Batal</button></div>`)}
+function saveSlip(id){const g=k=>Math.max(0,+$('#s_'+k).value||0);S.slips[id+'_'+month]={gp:g('gp'),tun:g('tun'),lembur:g('lembur'),bonus:g('bonus'),potLain:g('potLain'),cat:$('#s_cat').value.trim(),pub:$('#s_pub').checked};save();close_();toast('Slip gaji disimpan');render()}
+function pubAll(){S.emp.forEach(e=>{const s=sd(e,month);s.pub=true;S.slips[e.id+'_'+month]=s});save();toast('Semua slip diterbitkan');render()}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
